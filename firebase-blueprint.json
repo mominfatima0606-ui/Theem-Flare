@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with student credentials and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "department": { "type": "string" },
+        "year": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin", "organizer"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "EventItem": {
+      "title": "EventItem",
+      "description": "Festival competition or cultural event details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["technical", "cultural", "creative", "sports"] },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "venue": { "type": "string" },
+        "description": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "image": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "closed", "completed", "cancelled"] },
+        "capacity": { "type": "number" },
+        "registeredCount": { "type": "number" },
+        "availableSeats": { "type": "number" },
+        "registrationFee": { "type": "number" },
+        "rules": { "type": "array" },
+        "eligibility": { "type": "string" },
+        "organizer": { "type": "string" }
+      },
+      "required": ["name", "category", "date", "venue", "status", "capacity"]
+    },
+    "RegistrationRecord": {
+      "title": "RegistrationRecord",
+      "description": "Student registration for a specific event",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "eventId": { "type": "string" },
+        "eventName": { "type": "string" },
+        "eventCategory": { "type": "string" },
+        "participantName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "studentId": { "type": "string" },
+        "department": { "type": "string" },
+        "year": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "status": { "type": "string", "enum": ["confirmed", "attended", "cancelled"] },
+        "registrationDate": { "type": "string" },
+        "checkedIn": { "type": "boolean" }
+      },
+      "required": ["userId", "eventId", "participantName", "email", "ticketId", "status", "registrationDate"]
+    },
+    "TicketRecord": {
+      "title": "TicketRecord",
+      "description": "Issued festival entry pass with QR code value",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "registrationId": { "type": "string" },
+        "eventId": { "type": "string" },
+        "eventName": { "type": "string" },
+        "userId": { "type": "string" },
+        "participantName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "qrCodeValue": { "type": "string" },
+        "status": { "type": "string", "enum": ["VALID", "USED", "CANCELLED"] },
+        "checkedIn": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["registrationId", "eventId", "userId", "qrCodeValue", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Registered students and conveners profiles"
+    },
+    "/events/{eventId}": {
+      "schema": "EventItem",
+      "description": "Festival events catalog"
+    },
+    "/registrations/{registrationId}": {
+      "schema": "RegistrationRecord",
+      "description": "Individual event participant registrations"
+    },
+    "/tickets/{ticketId}": {
+      "schema": "TicketRecord",
+      "description": "Festival digital ticket entry passes"
+    }
+  }
+}

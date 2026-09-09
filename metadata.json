@@ -1,0 +1,6 @@
+{
+  "name": "THEEM FLARE",
+  "description": "Official college event management platform for Theem College of Engineering with registration, QR tickets, and check-in scanner.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
